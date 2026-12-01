@@ -59,7 +59,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # Watchtower on Unraid tracks ghcr.io/sjroesink/meander:latest.
+      # Watchtower on Unraid tracks ghcr.io/sjroesink/strydr:latest.
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
@@ -69,8 +69,8 @@ jobs:
           build-args: |
             VITE_PMTILES_URL=/map/netherlands.pmtiles
           tags: |
-            ghcr.io/sjroesink/meander:latest
-            ghcr.io/sjroesink/meander:sha-${{ github.sha }}
+            ghcr.io/sjroesink/strydr:latest
+            ghcr.io/sjroesink/strydr:sha-${{ github.sha }}
           labels: |
             org.opencontainers.image.source=https://github.com/sjroesink/Strydr
             org.opencontainers.image.revision=${{ github.sha }}
